@@ -1,5 +1,7 @@
 package tn.esprit.autoloc.autolocapi.repository;
 
+
+
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import tn.esprit.autoloc.autolocapi.domain.Reservation;
@@ -28,4 +30,9 @@ public interface IReservationRepository
             LocalDate dateDebut,
             LocalDate dateFin
     );
+
+
+    // Keyword 2
+    List<Reservation> findByClient_IdClientAndVehicule_IdVehiculeAndDateFinBetweenOrderByDateFinDesc(
+            Long idClient, Long idVehicule, LocalDate debut, LocalDate fin);
 }
