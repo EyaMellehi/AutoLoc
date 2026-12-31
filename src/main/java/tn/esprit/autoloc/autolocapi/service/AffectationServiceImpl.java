@@ -98,15 +98,10 @@ public class AffectationServiceImpl implements IAffectationService {
                         )
                 );
 
-        vehicule.getEquipements().add(equipement);
-
-        /*
-         * Si ton association ManyToMany est bidirectionnelle
-         * et Equipement possède également getVehicules(),
-         * ajoute aussi :
-         *
-         * equipement.getVehicules().add(vehicule);
-         */
+        if (!vehicule.getEquipements().contains(equipement)) {
+            vehicule.getEquipements().add(equipement);
+            equipement.getVehicules().add(vehicule);
+        }
 
         Vehicule savedVehicule =
                 vehiculeRepository.save(vehicule);
@@ -187,6 +182,10 @@ public class AffectationServiceImpl implements IAffectationService {
         /*
          * Contrat est supposé propriétaire de la relation.
          */
+        if (reservation.getContrat() != null
+                && !reservation.getContrat().getIdContrat().equals(contrat.getIdContrat())) {
+            throw new IllegalArgumentException("Cette reservation a deja un contrat");
+        }
         contrat.setReservation(reservation);
 
         /*

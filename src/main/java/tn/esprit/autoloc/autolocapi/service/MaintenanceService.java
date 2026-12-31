@@ -23,6 +23,9 @@ public class MaintenanceService
 
     @Override
     public MaintenanceDTO create(MaintenanceDTO dto) {
+        if (dto.getIdMaintenance() != null) {
+            throw new IllegalArgumentException("Identifiant interdit en creation");
+        }
 
         validateDates(dto);
 

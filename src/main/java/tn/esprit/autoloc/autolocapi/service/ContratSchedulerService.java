@@ -21,8 +21,7 @@ public class ContratSchedulerService {
 
     private final IContratRepository contratRepository;
 
-    //@Scheduled(cron = "0 0 7 * * *", zone = "Africa/Tunis")
-    @Scheduled(cron = "*/10 * * * * *")
+    @Scheduled(cron = "${autoloc.cron.contrats:0 0 7 * * *}", zone = "Africa/Tunis")
     @Transactional(readOnly = true)
     public void verifierContratsEcheance() {
 

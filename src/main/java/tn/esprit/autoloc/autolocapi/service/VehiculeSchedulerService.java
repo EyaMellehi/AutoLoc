@@ -27,11 +27,11 @@ public class VehiculeSchedulerService {
     private final IReservationRepository reservationRepository;
     private final IVehiculeRepository vehiculeRepository;
 
-   // @Scheduled(cron = "0 0 1 * * *", zone = "Africa/Tunis")
-    @Scheduled(cron = "*/10 * * * * *")
+    @Scheduled(cron = "*/10 * * * * *", zone = "Africa/Tunis")
     @Transactional
     public void terminerLocations() {
 
+        log.info("=== Début de vérification des locations ===");
         LocalDate aujourdHui =
                 LocalDate.now(ZoneId.of("Africa/Tunis"));
 
@@ -42,6 +42,8 @@ public class VehiculeSchedulerService {
                                 aujourdHui
                         );
 
+        log.info("Nombre de réservations à terminer : {}",
+                reservations.size());
         for (Reservation reservation : reservations) {
 
             // Terminer la reservation

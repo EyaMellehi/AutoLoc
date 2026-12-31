@@ -26,6 +26,9 @@ public class ReservationService
 
     @Override
     public ReservationDTO create(ReservationDTO dto) {
+        if (dto.getIdReservation() != null) {
+            throw new IllegalArgumentException("Identifiant interdit en creation");
+        }
 
         validateDates(dto);
 

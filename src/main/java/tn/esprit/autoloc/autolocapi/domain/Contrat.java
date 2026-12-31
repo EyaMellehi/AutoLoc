@@ -39,7 +39,7 @@ public class Contrat {
 
     // Contrat 1 ---- * Paiement
     @OneToMany(
-            mappedBy = "contrat"
+            mappedBy = "contrat", cascade = CascadeType.PERSIST
     )
     private List<Paiement> paiements = new ArrayList<>();
 }

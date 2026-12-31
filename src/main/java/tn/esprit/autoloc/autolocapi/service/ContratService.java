@@ -45,6 +45,7 @@ public class ContratService implements IContratService {
 
         if (contrat.getPaiements() != null) {
             for (Paiement paiement : contrat.getPaiements()) {
+                paiement.setIdPaiement(null);
                 paiement.setContrat(contrat);
             }
         }
